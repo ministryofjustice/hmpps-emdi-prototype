@@ -5,11 +5,11 @@
     "start": "govuk-prototype-kit start"
   },
   "dependencies": {
-    "@defra/interactive-map": "^0.0.30-alpha",
+    "@defra/interactive-map": "0.0.64-alpha",
     "@govuk-prototype-kit/common-templates": "2.0.1",
     "@ministryofjustice/frontend": "7.1.0",
     "govuk-frontend": "5.11.2",
-    "govuk-prototype-kit": "13.20.4",
+    "govuk-prototype-kit": "13.20.6",
     "jquery": "3.7.1",
     "ol": "^10.8.0"
   },

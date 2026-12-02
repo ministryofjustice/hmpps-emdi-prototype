@@ -166,7 +166,7 @@
 
 {% from "govuk/components/details/macro.njk" import govukDetails %}
 
-<p>This person's data was last updated: <span id="person-data-updated-at"></span>.</p>
+<p>This person's data was last updated: <span id="person-data-updated-at"></span>. Data is typically updated every hour.</p>
 
 
 <script>
@@ -320,9 +320,6 @@
 
 
 <div class="govuk-!-margin-bottom-6">
-  <p class="govuk-!-margin-bottom-3">
-    <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button" id="emdi-view-toggle" type="button" aria-controls="emdi-map-view emdi-table-view">Show points in a table</button>
-  </p>
   <div id="emdi-map-view">
     <div class="emdi-fullscreen-sidebar" id="emdi-fullscreen-sidebar" hidden>
       <h2 class="emdi-fullscreen-sidebar__person govuk-heading-m">{{ persondata.name }}</h2>
@@ -346,7 +343,7 @@
   <p class="govuk-body-m emdi-map-guide"><a href="map-help">Guide to the map</a></p>
     </div>
   </div>
-  <div id="emdi-table-view" hidden>
+  <div id="emdi-table-view" class="govuk-!-margin-top-6">
     <p class="govuk-body" id="emdi-table-placeholder">Update the map to view GPS points.</p>
     <div id="emdi-table-content" hidden>
       <h3 class="govuk-heading-m">Points on the map</h3>
@@ -1862,9 +1859,7 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    var toggleButton = document.getElementById('emdi-view-toggle');
     var mapView = document.getElementById('emdi-map-view');
-    var tableView = document.getElementById('emdi-table-view');
     var fullscreenButton = document.getElementById('emdi-map-fullscreen-toggle');
     var sidebar = document.getElementById('emdi-fullscreen-sidebar');
     var filterForm = document.getElementById('bh-map-filters');
@@ -2005,13 +2000,6 @@
       applyPointFilter();
     }
 
-    if (toggleButton) toggleButton.addEventListener('click', function () {
-      var showingTable = !tableView.hidden;
-      tableView.hidden = showingTable;
-      mapView.hidden = !showingTable;
-      toggleButton.textContent = showingTable ? 'Show points in a table' : 'Show map';
-      if (!showingTable && window.map && typeof window.map.invalidateSize === 'function') window.map.invalidateSize();
-    });
     var filterButton = document.getElementById('emdi-points-filter-apply');
     if (filterButton) filterButton.addEventListener('click', applyPointFilter);
     if (pageSizeSelect) pageSizeSelect.addEventListener('change', function () {
@@ -2031,9 +2019,6 @@
       event.preventDefault();
       var entry = points.find(function (item) { return item.index === Number(link.dataset.pointIndex); });
       if (!entry || !window.map) return;
-      mapView.hidden = false;
-      tableView.hidden = true;
-      if (toggleButton) toggleButton.textContent = 'Show points in a table';
       var latlng = window.L.latLng(entry.point.lat, entry.point.lng);
       window.map.setView(latlng, Math.max(window.map.getZoom(), 16));
       if (typeof window.openPointPopupAtLatLng === 'function') window.openPointPopupAtLatLng(latlng);
@@ -2408,6 +2393,15 @@ $(document).on("click", "a.moj-filter__tag",function() {
   font-size: 24px !important;
 }
 
+.leaflet-control-zoom-in:focus,
+.leaflet-control-zoom-out:focus,
+.leaflet-control-zoom a:focus,
+.leaflet-touch .leaflet-control-zoom a:focus {
+  outline: 3px solid #ffdd00 !important;
+  outline-offset: 0 !important;
+  box-shadow: inset 0 0 0 2px #0b0c0c !important;
+}
+
   .govuk-caption-m {
     color: black;
   }
@@ -2482,7 +2476,7 @@ a[aria-label="North arrow"] {
 }
 
 .emdi-layers-panel .leaflet-control-layers-selector:focus-visible {
-  outline: 3px solid #ffdd00;
+  outline: 3px solid #0b0c0c;
   outline-offset: 2px;
 }
 
@@ -2505,6 +2499,11 @@ a[aria-label="North arrow"] {
 
 .emdi-custom-layer-controls {
   margin-top: 4px;
+}
+
+.emdi-point-numbers-hidden .leaflet-marker-icon {
+  opacity: 0 !important;
+  pointer-events: auto !important;
 }
 
 .emdi-control-group {
@@ -2564,10 +2563,14 @@ a[aria-label="North arrow"] {
 
 .emdi-collapsible-trigger:focus {
   outline: none;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .emdi-collapsible-trigger:focus-visible {
   outline: none;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .emdi-collapsible-content[hidden] {
@@ -2762,6 +2765,7 @@ a[aria-label="North arrow"] {
 }
 
 .emdi-panel-toggle--active:focus {
+  outline: none;
   background-color: #f3f2f1;
   box-shadow: 0 0 0 3px #ffdd00;
 }
@@ -2907,9 +2911,14 @@ a[aria-label="North arrow"] {
 .emdi-heatmap-key__swatch--high { background: #5ec962; }
 .emdi-heatmap-key__swatch--medium { background: #3b528b; }
 .emdi-heatmap-key__swatch--low { background: #440154; }
-.emdi-heatmap-key__swatch--exclusion-zone { background: #d4351c; }
-.emdi-heatmap-key__swatch--inclusion-zone { background: #6f42c1; }
-
+.emdi-heatmap-key__swatch--exclusion-zone {
+  background-color: rgba(212, 53, 28, 0.1);
+  border: 2px dotted #d4351c;
+}
+.emdi-heatmap-key__swatch--restriction-zone {
+  background-color: rgba(111, 66, 193, 0.2);
+  border: 2px dashed #6f42c1;
+}
 /* Keep typography identical between Key and Map controls content. */
 .emdi-shared-panel {
   font-family: "GDS Transport", arial, sans-serif;
@@ -2947,9 +2956,11 @@ a[aria-label="North arrow"] {
 /* Dedicated zone hooks: keep zone fills visible when toggled on. */
 .emdi-exclusion-zone-path {
   stroke: #d4351c !important;
-  stroke-width: 2 !important;
-  fill: url(#emdi-exclusion-hatch) !important;
-  fill-opacity: 1 !important;
+  stroke-width: 3 !important;
+  stroke-dasharray: 0 8 !important;
+  stroke-linecap: round !important;
+  fill: #d4351c !important;
+  fill-opacity: 0.2 !important;
 }
 
 .emdi-inclusion-zone-path {
@@ -3037,7 +3048,7 @@ path[stroke-width="1"]
 
 /* Input receives focus, so style the box using the sibling selector */
 .leaflet-control-layers-selector[type="checkbox"]:focus + span::before {
-  outline: 3px solid #ffdd00;     /* GOV.UK yellow */
+  outline: 3px solid #0b0c0c;
   outline-offset: 0px;
 }
 
@@ -3129,7 +3140,7 @@ path[stroke-width="1"]
 
 /* Input receives focus, so style the box using the sibling selector */
 .leaflet-control-layers-selector[type="radio"]:focus + span::before {
-  outline: 3px solid #ffdd00;     /* GOV.UK yellow */
+  outline: 3px solid #0b0c0c;
   outline-offset: 0px;
 }
 
@@ -3138,7 +3149,366 @@ path[stroke-width="1"]
 .leaflet-container {
  font-family: "GDS Transport", arial, sans-serif;
 }
-  
+
+.emdi-map-keyboard-wrapper {
+  position: relative;
+}
+
+.emdi-map-fullscreen-toggle {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 800;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.emdi-map-fullscreen-toggle:hover {
+  background-color: #f4f4f4;
+}
+
+.emdi-map-fullscreen-toggle:focus {
+  outline: 3px solid #ffdd00 !important;
+  outline-offset: 0 !important;
+  box-shadow: inset 0 0 0 2px #0b0c0c !important;
+}
+
+.emdi-map-fullscreen-toggle__icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 6px auto;
+}
+
+.emdi-map-fullscreen-toggle__icon path {
+  fill: none;
+  stroke: #0b0c0c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.emdi-map-keyboard-wrapper .leaflet-top.leaflet-left .leaflet-control-zoom {
+  margin-top: 64px;
+}
+
+#emdi-map-view:fullscreen,
+#emdi-map-view:-webkit-full-screen,
+#emdi-map-view.emdi-map-view--fullscreen {
+  display: grid;
+  grid-template-columns: minmax(380px, 425px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  background: #ffffff;
+}
+
+:fullscreen {
+  background: #ffffff;
+}
+
+html.emdi-document-fullscreen .govuk-phase-banner,
+html.emdi-document-fullscreen #technical-updates-banner,
+html.emdi-document-fullscreen .probation-common-footer {
+  display: none !important;
+}
+
+html.emdi-document-fullscreen .govuk-main-wrapper > *:not(:has(#emdi-map-view)) {
+  display: none !important;
+}
+
+html.emdi-document-fullscreen .govuk-main-wrapper {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html.emdi-document-fullscreen,
+html.emdi-document-fullscreen body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+html.emdi-document-fullscreen #emdi-map-view {
+  position: fixed;
+  top: var(--emdi-fullscreen-chrome-height, 0px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10000;
+  width: 100vw;
+  height: calc(100vh - var(--emdi-fullscreen-chrome-height, 0px));
+  height: calc(100dvh - var(--emdi-fullscreen-chrome-height, 0px));
+  margin: 0;
+}
+
+html.emdi-document-fullscreen .probation-common-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10001;
+}
+
+html.emdi-document-fullscreen .govuk-service-navigation {
+  position: fixed;
+  top: var(--emdi-service-header-height, 0px);
+  right: 0;
+  left: 0;
+  z-index: 10001;
+}
+
+.emdi-fullscreen-sidebar {
+  position: relative;
+  z-index: 3000;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+  padding: 36px 18px 24px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #f3f2f1;
+  border-right: 1px solid #b1b4b6;
+}
+
+.emdi-fullscreen-sidebar__person {
+  margin-top: 0;
+  margin-bottom: 8px;
+  margin-left: 20px;
+}
+
+.emdi-fullscreen-sidebar__details {
+  display: block;
+  margin-bottom: 16px;
+  margin-left: 20px;
+}
+
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar form,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .loi-filters,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-filters-grid,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-slot,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .govuk-form-group,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .govuk-date-input {
+  overflow: visible !important;
+}
+
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-date-from .govuk-input,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-date-to .govuk-input {
+  width: 182px;
+  max-width: 182px !important;
+}
+
+.emdi-map-fullscreen-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+#emdi-map-view:fullscreen .emdi-map-fullscreen-main,
+#emdi-map-view:-webkit-full-screen .emdi-map-fullscreen-main,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-fullscreen-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#emdi-map-view:fullscreen .emdi-map-keyboard-wrapper,
+#emdi-map-view:-webkit-full-screen .emdi-map-keyboard-wrapper,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-keyboard-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+#emdi-map-view:fullscreen #map,
+#emdi-map-view:-webkit-full-screen #map,
+#emdi-map-view.emdi-map-view--fullscreen #map {
+  height: 100% !important;
+}
+
+#emdi-map-view:fullscreen .emdi-fullscreen-action,
+#emdi-map-view:-webkit-full-screen .emdi-fullscreen-action,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-action {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 800;
+  margin: 0;
+}
+
+#emdi-map-view:fullscreen .emdi-fullscreen-sidebar .loi-filters,
+#emdi-map-view:-webkit-full-screen .emdi-fullscreen-sidebar .loi-filters,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .loi-filters {
+  margin-bottom: 0;
+  background: transparent;
+}
+
+#emdi-map-view:fullscreen .emdi-fullscreen-sidebar .bh-filters-grid,
+#emdi-map-view:-webkit-full-screen .emdi-fullscreen-sidebar .bh-filters-grid,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-filters-grid {
+  display: block;
+}
+
+#emdi-map-view:fullscreen .emdi-fullscreen-sidebar .bh-slot,
+#emdi-map-view:-webkit-full-screen .emdi-fullscreen-sidebar .bh-slot,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-slot {
+  margin-bottom: 12px;
+}
+
+#emdi-map-view:fullscreen .emdi-map-guide,
+#emdi-map-view:-webkit-full-screen .emdi-map-guide,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-guide {
+  display: block;
+  position: static;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-top: 1px solid #b1b4b6;
+}
+
+#emdi-map-view:fullscreen .emdi-map-fullscreen-main > br,
+#emdi-map-view:fullscreen .emdi-map-fullscreen-main > hr,
+#emdi-map-view:-webkit-full-screen .emdi-map-fullscreen-main > br,
+#emdi-map-view:-webkit-full-screen .emdi-map-fullscreen-main > hr,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-fullscreen-main > br,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-fullscreen-main > hr {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  #emdi-map-view:fullscreen,
+  #emdi-map-view:-webkit-full-screen,
+  #emdi-map-view.emdi-map-view--fullscreen {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .emdi-fullscreen-sidebar {
+    max-height: 42vh;
+    border-right: 0;
+    border-bottom: 1px solid #b1b4b6;
+  }
+}
+
+.emdi-map-keyboard-wrapper--keyboard-focus #map:focus {
+  outline: 4px solid #ffdd00;
+  box-shadow: inset 0 0 0 2px #0b0c0c;
+}
+
+.emdi-map-shortcut-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 700;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  background: rgba(11, 12, 12, 0.82);
+  color: #ffffff;
+  border-radius: 4px;
+  font-family: "GDS Transport", arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.3;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.emdi-map-keyboard-wrapper--keyboard-focus #map:focus + .emdi-map-shortcut-hint {
+  opacity: 1;
+}
+
+.emdi-map-shortcut-hint kbd,
+.emdi-map-shortcuts-dialog kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 2px solid #b1b4b6;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #0b0c0c;
+  font-family: monospace;
+  font-size: 0.95em;
+  line-height: 1.2;
+}
+
+.emdi-map-shortcuts-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1999;
+  background: rgba(11, 12, 12, 0.45);
+}
+
+.emdi-map-shortcuts-dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2000;
+  width: min(720px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  padding: 24px;
+  background: #ffffff;
+  border: 4px solid #0b0c0c;
+  box-shadow: 0 0 0 5px #0b0c0c;
+}
+
+#emdi-map-view:fullscreen .emdi-map-shortcuts-backdrop,
+#emdi-map-view:-webkit-full-screen .emdi-map-shortcuts-backdrop,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-shortcuts-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+#emdi-map-view:fullscreen .emdi-map-shortcuts-dialog,
+#emdi-map-view:-webkit-full-screen .emdi-map-shortcuts-dialog,
+#emdi-map-view.emdi-map-view--fullscreen .emdi-map-shortcuts-dialog {
+  position: absolute;
+  width: min(720px, calc(100% - 48px));
+  max-height: calc(100% - 48px);
+}
+
+.emdi-map-shortcuts-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.emdi-map-shortcuts-dialog__close {
+  border: 0;
+  background: transparent;
+  color: #0b0c0c;
+  cursor: pointer;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+}
+
+.emdi-map-shortcuts-dialog__close:focus {
+  outline: 3px solid #0b0c0c;
+  outline-offset: 2px;
+}
+
+.emdi-map-shortcuts-table {
+  margin-bottom: 0;
+}
+
 .filters-accordion {
     position: relative;
     padding: 0 0 10px;
@@ -3243,7 +3613,7 @@ path[stroke-width="1"]
   outline: 3px solid transparent; /* allow default GDS focus styles to show  outline: 3px solid transparent; /* allow default GDS focus styles to show */
 }
 
-.govuk-hint { 
+.govuk-hint {
   margin-bottom: 10px;
 
  }
@@ -3279,7 +3649,8 @@ path[stroke-width="1"]
   margin-right: 6px;
 }
 
-.gps-point-popup__nav-button {
+.gps-point-popup__nav-button,
+.emdi-exclusion-zone-nav-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3300,6 +3671,11 @@ path[stroke-width="1"]
 .gps-point-popup__nav {
   display: flex;
   gap: 16px;
+}
+
+/* This page's ping cards omit coordinates. */
+.gps-point-card .emdi-ping-coordinate-row {
+  display: none;
 }
 
 .govuk-summary-list__value {
@@ -3366,400 +3742,42 @@ body {
   min-width: 0;
 }
 
-.case-summary-banner {
-  background: #1d70b8;
-  padding: 22px 40px;
-  color: #fff;
-  font-family: "GDS Transport", arial, sans-serif;
-}
-
-.case-summary-banner,
-.case-summary-banner * {
-  color: #fff !important;
-}
-
-.case-summary-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.case-summary-breach {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  background: #fff3bf;
-  color: #594d00 !important;
-  font-size: 1.1875rem;
-  line-height: 1.4;
-}
-
-.case-summary-crn {
-  font-size: 24px;
-  line-height: 1.2;
-}
-
-.case-summary-banner abbr {
-  text-decoration: none;
-}
-
-.case-summary-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  font-size: 20px;
-  line-height: 1.4;
-}
-
-.case-summary-details a {
-  color: #fff !important;
-  text-underline-offset: 3px;
-}
-
-.case-summary-risk-panel {
-  padding: 20px 26px;
-  background: #f3f7fa;
-  color: #0b0c0c;
-  font-family: "GDS Transport", arial, sans-serif;
-}
-
-.case-summary-risk-overview {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.case-summary-score,
-.case-summary-predictor {
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-  min-height: 0;
-  font-size: 1.1875rem;
-  line-height: 1.25;
-}
-
-.case-summary-score {
-  gap: 6px;
-  padding: 2px 10px;
-  border: 3px solid #d4351c;
-  background: #fff;
-  color: #a12616;
-}
-
-.case-summary-predictor {
-  flex-wrap: nowrap;
-  align-items: stretch;
-  border: 3px solid #f47738;
-  background: #fff;
-  color: #a34b00;
-}
-
-.case-summary-predictor__label {
-  display: flex;
-  align-items: center;
-  padding: 2px 10px;
-}
-
-.case-summary-predictor__percentage,
-.case-summary-predictor__type {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  border-left: 3px solid #f47738;
-  padding: 2px 10px;
-}
-
-.case-summary-predictor__percentage {
-  background: #fff3bf;
-  color: #0b0c0c;
-}
-
-.case-summary-predictor__type {
-  background: #fff;
-  color: #193b55;
-}
-
-.case-summary-risk-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-summary-risk-tag {
-  box-sizing: border-box;
-  max-width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 0;
-  padding: 5px 10px;
-  border: 2px solid;
-  background-color: #fff;
-  color: #000 !important;
-  font-size: 16px;
-  line-height: 1.2;
-  text-align: center;
-  user-select: none;
-}
-
-.case-summary-risk-tag--high {
-  border-color: #d4351c;
-}
-
-.case-summary-risk-tag--very-high {
-  border-color: #7a1f12;
-}
-
-.case-summary-risk-tag--medium {
-  border-color: #f47738;
-}
-
-@media (max-width: 740px) {
-  .case-summary-banner {
-    padding: 20px;
-  }
-
-  .case-summary-risk-panel {
-    padding: 16px;
-  }
-
-  .case-summary-predictor__label {
-    flex-basis: 100%;
-  }
-
-  .case-summary-predictor {
-    flex-wrap: wrap;
-  }
-}
-
-.emdi-map-keyboard-wrapper {
-  position: relative;
-}
-
-.emdi-map-fullscreen-toggle {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  z-index: 800;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 2px;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, .2);
-  cursor: pointer;
-}
-
-.emdi-map-fullscreen-toggle:hover {
-  background: #f4f4f4;
-}
-
-.emdi-map-fullscreen-toggle:focus-visible {
-  outline: 3px solid #ffdd00;
-  outline-offset: 0;
-}
-
-.emdi-map-fullscreen-toggle__icon {
-  display: block;
-  width: 32px;
-  height: 32px;
-  margin: 6px auto;
-}
-
-.emdi-map-fullscreen-toggle__icon path {
-  fill: none;
-  stroke: #0b0c0c;
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.emdi-map-keyboard-wrapper .leaflet-top.leaflet-left .leaflet-control-zoom {
-  margin-top: 64px;
-}
-
-#emdi-map-view:fullscreen,
-#emdi-map-view:-webkit-full-screen,
-#emdi-map-view.emdi-map-view--fullscreen {
-  display: grid;
-  grid-template-columns: minmax(380px, 425px) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  margin: 0;
-  background: #fff;
-}
-
-html.emdi-document-fullscreen,
-html.emdi-document-fullscreen body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-html.emdi-document-fullscreen .govuk-phase-banner,
-html.emdi-document-fullscreen #technical-updates-banner,
-html.emdi-document-fullscreen .probation-common-footer,
-html.emdi-document-fullscreen #emdi-view-toggle {
-  display: none !important;
-}
-
-html.emdi-document-fullscreen .govuk-main-wrapper > *:not(:has(#emdi-map-view)) {
-  display: none !important;
-}
-
-html.emdi-document-fullscreen .govuk-main-wrapper {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-html.emdi-document-fullscreen #emdi-map-view {
-  position: fixed;
-  top: var(--emdi-fullscreen-chrome-height, 0px);
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 10000;
-  width: 100vw;
-  height: calc(100vh - var(--emdi-fullscreen-chrome-height, 0px));
-  height: calc(100dvh - var(--emdi-fullscreen-chrome-height, 0px));
-  margin: 0;
-}
-
-html.emdi-document-fullscreen .probation-common-header,
-html.emdi-document-fullscreen .govuk-service-navigation {
-  position: fixed;
-  right: 0;
-  left: 0;
-  z-index: 10001;
-}
-
-html.emdi-document-fullscreen .probation-common-header {
-  top: 0;
-}
-
-html.emdi-document-fullscreen .govuk-service-navigation {
-  top: var(--emdi-service-header-height, 0px);
-}
-
-.emdi-fullscreen-sidebar {
-  position: relative;
-  z-index: 3000;
-  isolation: isolate;
-  box-sizing: border-box;
-  min-height: 0;
-  height: 100%;
-  padding: 36px 18px 24px;
-  overflow: auto;
-  background: #f3f2f1;
-  border-right: 1px solid #b1b4b6;
-}
-
-.emdi-fullscreen-sidebar__person {
-  margin: 0 0 8px 20px;
-}
-
-.emdi-fullscreen-sidebar__details {
-  display: block;
-  margin: 0 0 16px 20px;
-}
-
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .loi-filters,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-filters-grid,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-slot,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .govuk-form-group,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .govuk-date-input {
-  overflow: visible;
-}
-
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-filters-grid {
-  display: block;
-}
-
-#emdi-map-view.emdi-map-view--fullscreen .emdi-fullscreen-sidebar .bh-slot {
-  margin-bottom: 12px;
-}
-
-.emdi-map-fullscreen-main {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-  height: 100%;
-}
-
-#emdi-map-view:fullscreen .emdi-map-fullscreen-main,
-#emdi-map-view:-webkit-full-screen .emdi-map-fullscreen-main,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-map-fullscreen-main {
+/* Place the results count on its own line below the pagination nav. */
+#emdi-points-attention-pagination .moj-pagination {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  align-items: center;
+  gap: 8px;
 }
 
-#emdi-map-view:fullscreen .emdi-map-keyboard-wrapper,
-#emdi-map-view:-webkit-full-screen .emdi-map-keyboard-wrapper,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-map-keyboard-wrapper {
-  flex: 1 1 auto;
-  min-height: 0;
+#emdi-points-attention-pagination .moj-pagination__pagination {
+  align-self: flex-start;
+  margin-bottom: 0;
+}
+
+#emdi-points-attention-pagination .moj-pagination__results {
+  align-self: flex-start;
+  margin: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+/* Keep the point type filter on one line, left aligned with even gaps. */
+#emdi-points-filter-type {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 32px;
   width: 100%;
 }
 
-#emdi-map-view:fullscreen #map,
-#emdi-map-view:-webkit-full-screen #map,
-#emdi-map-view.emdi-map-view--fullscreen #map {
-  height: 100% !important;
+#emdi-points-filter-type .govuk-radios__item {
+  margin-right: 0;
+  white-space: nowrap;
 }
 
-#emdi-map-view:fullscreen .emdi-map-guide,
-#emdi-map-view:-webkit-full-screen .emdi-map-guide,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-map-guide {
-  flex: 0 0 auto;
-  margin: 0;
-  padding: 16px 20px;
-  background: #fff;
-  border-top: 1px solid #b1b4b6;
-}
 
-#emdi-map-view:fullscreen .emdi-map-fullscreen-main > br,
-#emdi-map-view:-webkit-full-screen .emdi-map-fullscreen-main > br,
-#emdi-map-view.emdi-map-view--fullscreen .emdi-map-fullscreen-main > br {
-  display: none;
-}
 
-#emdi-points-attention-table {
-  min-width: 760px;
-}
-
-#emdi-table-content {
-  overflow-x: auto;
-}
-
-@media (max-width: 760px) {
-  #emdi-map-view:fullscreen,
-  #emdi-map-view:-webkit-full-screen,
-  #emdi-map-view.emdi-map-view--fullscreen {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-
-  .emdi-fullscreen-sidebar {
-    max-height: 42vh;
-    border-right: 0;
-    border-bottom: 1px solid #b1b4b6;
-  }
-}
 
 </style>
 

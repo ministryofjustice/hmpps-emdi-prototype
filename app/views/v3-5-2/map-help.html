@@ -19,8 +19,6 @@
 <div class="govuk-!-margin-bottom-6">
 
   <div style="overflow: hidden;">
-    <div style="float: right; width: 200px; height: 200px;" aria-hidden="true"></div>
-
     <p class="govuk-body">
       The map shows where the person on probation has been, using signals (‘pings’) sent from their GPS tag.
     </p>
@@ -45,8 +43,8 @@
   <div class="govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m">Location accuracy</h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/confidence-circles.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/confidence-circles.png" alt="" class="map-help-image">
 
     <p class="govuk-body">
       Location accuracy can vary, and may be reduced if, for example, satellite signals are blocked or the tag battery is low.
@@ -72,8 +70,8 @@
 <div class="govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m">Signal type (GPS or LBS) </h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/ping-card-newest.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/ping-card-guide.svg" alt="Example ping card showing accuracy, date and time, speed, signal type and tag status" class="map-help-image">
 
     <p class="govuk-body">
       When the tag is unable to connect to GPS satellite signals, it uses local cellular network towers to estimate its location instead. 
@@ -96,8 +94,8 @@
 <div class="govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m">Time and date of activity</h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/ping-card-newest.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/ping-card-guide.svg" alt="Example ping card showing accuracy, date and time, speed, signal type and tag status" class="map-help-image">
 
     <p class="govuk-body">
       Each point has a timestamp that shows when the tag pinged in that location.
@@ -113,35 +111,47 @@
 
 
 <div class="govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m">Time spent at a location</h2>
+  <h2 class="govuk-heading-m">Heatmap</h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/heatmap.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/heatmap-example.png" alt="Map showing GPS pings with heatmap activity areas" class="map-help-image">
 
     <p class="govuk-body">
-      Heatmaps give a sense of how much time was spent at a location by showing the level of activity detected there.
-      </p>
-    
+      The heatmap uses colour to show different levels of activity in an area. Areas with more pings may indicate locations where the person has spent more time.
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Yellow: very high activity</li>
+      <li>Green: high activity</li>
+      <li>Blue: medium activity</li>
+      <li>Purple: low activity</li>
+    </ul>
+
     <p class="govuk-body">
-    Red areas show where the highest amount of activity was detected.
-      </p>
-
-      <p class="govuk-body">
-     Yellow areas indicate lower levels of activity in comparison to red areas.
+      Use the heatmap to quickly identify areas with the most activity and locations that may be of interest.
     </p>
-  <p class="govuk-body">
-     Green areas indicate the lowest levels of activity detected.
+  </div>
+</div>
+
+<div class="govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m">Exclusion zones</h2>
+
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/exclusion-zones-example.png" alt="Map showing GPS points alongside a red exclusion zone" class="map-help-image">
+    <p class="govuk-body">
+      Exclusion zones appear on the map as red shaded polygons. View them alongside location data to understand how recorded locations relate to the zone boundaries.
     </p>
-
-
+    <p class="govuk-body">
+      Select an exclusion zone to open its information card and see more details.
+    </p>
   </div>
 </div>
 
 <div class="govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m">Direction of travel</h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/direction-information.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/direction-of-travel-example.png" alt="Map showing a trail line with arrows indicating direction of travel" class="map-help-image">
 
     <p class="govuk-body">
       Each point is joined to the next point in the sequence by a line to form a trail.
@@ -163,8 +173,8 @@
 <div class="govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m">Speed of travel</h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/ping-card-newest.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/ping-card-guide.svg" alt="Example ping card showing accuracy, date and time, speed, signal type and tag status" class="map-help-image">
 
     <p class="govuk-body">
       To check the estimated speed of travel, select a point to open its ping card.  
@@ -177,12 +187,31 @@
   </div>
 </div>
 
+<div class="govuk-!-margin-bottom-6">
+  <h2 class="govuk-heading-m">Tag status</h2>
+
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/ping-card-guide.svg" alt="Example ping card showing accuracy, date and time, speed, signal type and tag status" class="map-help-image">
+    <p class="govuk-body">
+      Tag status provides additional context about the recorded location and monitoring events. The ping card can include information such as:
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Battery status</li>
+      <li>Tamper events</li>
+      <li>Whether a ping is an exclusion-zone breach</li>
+    </ul>
+    <p class="govuk-body">
+      This information can help you understand the status of the tag when the location was recorded.
+    </p>
+  </div>
+</div>
+
 
 <div class="govuk-!-margin-bottom-6">
   <h2 class="govuk-heading-m">Missing trail data</h2>
 
-  <div style="overflow: hidden;">
-    <img src="/public/images/missing-data-new.png" alt="" class="govuk-!-margin-left-4 govuk-!-margin-bottom-2" style="float: right; max-width: 200px; height: auto;">
+  <div class="map-help-image-section" style="overflow: hidden;">
+    <img src="/public/images/missing-data-example.png" alt="Map showing missing trail data as a dotted line" class="map-help-image">
 
     <p class="govuk-body">
       Missing trail data usually means that either the tag is not working, or it cannot get a signal.
@@ -201,6 +230,32 @@
 
 
 </div>
+
+<style>
+  .map-help-image {
+    float: right;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 16px 24px;
+  }
+
+  .map-help-image-section > :not(img) {
+    max-width: calc(100% - 224px);
+  }
+
+  @media (max-width: 640px) {
+    .map-help-image {
+      float: none;
+      display: block;
+      margin: 0 0 16px;
+    }
+
+    .map-help-image-section > :not(img) {
+      max-width: 100%;
+    }
+  }
+</style>
 
 
 {% endblock %}

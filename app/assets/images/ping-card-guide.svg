@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="195" viewBox="0 0 346 195" role="img" aria-labelledby="title">
+  <title id="title">Example GPS ping card</title>
+  <rect width="346" height="195" fill="#eeece5"/>
+  <path d="M0 49 64 35l37 9 58-26 60 17 42-19 85 11M-8 111l76-20 45 12 57-30 47 16 54-22 83 21M20 205l39-57 44-16 30-38 44 14 42-34 45 8 38-29" fill="none" stroke="#d3d0c7" stroke-width="8"/>
+  <path d="M0 49 64 35l37 9 58-26 60 17 42-19 85 11M-8 111l76-20 45 12 57-30 47 16 54-22 83 21M20 205l39-57 44-16 30-38 44 14 42-34 45 8 38-29" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M143 0v12" stroke="#1d70b8" stroke-width="4"/>
+  <circle cx="143" cy="3" r="7" fill="#1d70b8"/>
+
+  <path d="M28 14h290a16 16 0 0 1 16 16v139a16 16 0 0 1-16 16H186l-14 10-14-10H28a16 16 0 0 1-16-16V30a16 16 0 0 1 16-16Z" fill="#fff" stroke="#333" stroke-width="1.2" filter="url(#shadow)"/>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <text x="121" y="47" fill="#0b0c0c" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Point 1 of 89</text>
+  <path d="m224 34 7 7-7 7M266 34l7 7-7 7m8-14 7 7-7 7" fill="none" stroke="#0b0c0c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  <path d="m313 28 10 10m0-10-10 10" fill="none" stroke="#0b0c0c" stroke-linecap="round" stroke-width="2"/>
+
+  <g fill="#0b0c0c" font-family="Arial, Helvetica, sans-serif" font-size="14">
+    <text x="22" y="80" font-weight="700">Accuracy</text>
+    <text x="127" y="80">10 metres</text>
+    <text x="22" y="104" font-weight="700">Date, time</text>
+    <text x="127" y="104">12 Feb 2026, 09:04</text>
+    <text x="22" y="128" font-weight="700">Speed</text>
+    <text x="127" y="128">0 miles per hour</text>
+    <text x="22" y="152" font-weight="700">Signal type</text>
+    <text x="127" y="152">LBS</text>
+    <text x="22" y="176" font-weight="700">Tag status</text>
+    <text x="127" y="176">PID tamper</text>
+  </g>
+  <path d="M22 88h301M22 112h301M22 136h301M22 160h301M22 184h301" stroke="#d6d6d6" stroke-width="1"/>
+</svg>

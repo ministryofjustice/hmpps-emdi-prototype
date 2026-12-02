@@ -17,6 +17,9 @@
 
 <div class="govuk-width-container">
   <form method="post" action="mvp-add-location3" novalidate>
+    {% if data.returnTo == "location-activity-time-points-7" %}
+      <input type="hidden" name="returnTo" value="location-activity-time-points-7">
+    {% endif %}
     {{ govukRadios({
       name: "selectedAddress",
       value: data.selectedAddress,

@@ -17,6 +17,7 @@
   <h1 class="govuk-heading-l">Add an address</h1>
 
   <form method="post" action="mvp-add-location2" novalidate>
+    <input type="hidden" id="returnTo" name="returnTo" value="">
     {{ govukInput({
       label: { text: "Postcode" },
       classes: "govuk-!-width-two-thirds",
@@ -54,6 +55,15 @@
   
 
   </form>
+
+  <script>
+    (function () {
+      var returnTo = new URLSearchParams(window.location.search).get('returnTo');
+      if (returnTo === 'location-activity-time-points-7') {
+        document.getElementById('returnTo').value = returnTo;
+      }
+    }());
+  </script>
 
 <!--
   <p class="govuk-body govuk-!-margin-bottom-10"><a href="mvp-add-manually" class="govuk-link">Enter address manually</a></p>

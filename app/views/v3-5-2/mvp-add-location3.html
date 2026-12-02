@@ -41,15 +41,21 @@
     html: (data.selectedAddress or "No address selected yet") | replace(", ", "<br>")
   }) }}
 
+{% if data.returnTo == "location-activity-time-points-7" %}
+  {% set returnLocation = "location-activity-time-points-7" %}
+{% else %}
+  {% set returnLocation = "location-activity" %}
+{% endif %}
+
 {% if data.row2 %}
-  <form method="post" action="location-activity?addaddress=true&successbanner=loiName1&row3=true&">
+  <form method="post" action="{{ returnLocation }}?addaddress=true&successbanner=loiName1&row3=true&">
 
 {% elif data.row1 %}
-  <form method="post" action="location-activity?addaddress=true&successbanner=loiName1&row2=true&selectedAddress2={{data.selectedAddress}}&addresstype1={{data.loiName1}}">
+  <form method="post" action="{{ returnLocation }}?addaddress=true&successbanner=loiName1&row2=true&selectedAddress2={{data.selectedAddress}}&addresstype1={{data.loiName1}}">
 
 {% else %}
 
-  <form method="post" action="location-activity?addaddress=true&successbanner=loiName1&row1=true&selectedAddress1={{data.selectedAddress}}">
+  <form method="post" action="{{ returnLocation }}?addaddress=true&successbanner=loiName1&row1=true&selectedAddress1={{data.selectedAddress}}">
 
 {% endif %}
 

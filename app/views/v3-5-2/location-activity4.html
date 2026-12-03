@@ -2716,6 +2716,117 @@
 <script src="/public/javascripts/bh-update-map.js"></script>
 <script src="/public/javascripts/bh-loi-to-map-sync.js"></script>
 
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var mapForm = document.getElementById('bh-map-filters');
+    var loiForm = document.getElementById('loi-filters');
+    var pointFilterName = 'emdi-points-filter-type';
+    var mapKeys = ['dateFrom', 'dateTo', 'timeFromHour', 'timeFromMin', 'timeToHour', 'timeToMin'];
+    var loiKeys = ['filter-type', 'filter-date'];
+
+    function updateUrl(keys, values) {
+      var params = new URLSearchParams(window.location.search);
+      keys.forEach(function (key) {
+        var value = String(values[key] || '').trim();
+        if (value) params.set(key, value);
+        else params.delete(key);
+      });
+
+      var query = params.toString();
+      var nextUrl = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+      var currentUrl = window.location.pathname + window.location.search + window.location.hash;
+      if (nextUrl !== currentUrl) window.history.pushState(null, '', nextUrl);
+    }
+
+    function readValues(form, keys) {
+      var values = {};
+      keys.forEach(function (key) {
+        var field = form.querySelector('[name="' + key + '"]');
+        values[key] = field ? field.value : '';
+      });
+      return values;
+    }
+
+    function restoreValues(form, keys, params) {
+      if (!form) return;
+      keys.forEach(function (key) {
+        var field = form.querySelector('[name="' + key + '"]');
+        if (field) field.value = params.get(key) || '';
+      });
+    }
+
+    function selectedPointFilter() {
+      var selected = document.querySelector('#emdi-points-filter-type input[name="' + pointFilterName + '"]:checked');
+      return selected ? selected.value : 'all';
+    }
+
+    function restoreFromUrl(isPopstate) {
+      var params = new URLSearchParams(window.location.search);
+      restoreValues(mapForm, mapKeys, params);
+      restoreValues(loiForm, loiKeys, params);
+
+      var pointFilter = params.get(pointFilterName) || 'all';
+      document.querySelectorAll('#emdi-points-filter-type input[name="' + pointFilterName + '"]').forEach(function (input) {
+        input.checked = input.value === pointFilter;
+      });
+
+      if (params.has('dateFrom') && mapForm) {
+        mapForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      } else if (isPopstate && typeof window.clearMapTrace === 'function') {
+        window.clearMapTrace();
+      }
+
+      if (isPopstate && loiForm) {
+        loiForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      }
+
+      if (isPopstate || params.has(pointFilterName)) {
+        var pointFilterApply = document.getElementById('emdi-points-filter-apply');
+        if (pointFilterApply) pointFilterApply.click();
+      }
+    }
+
+    if (mapForm) {
+      mapForm.addEventListener('submit', function () {
+        updateUrl(mapKeys, readValues(mapForm, mapKeys));
+      });
+
+      var clearMapFilters = document.getElementById('bh-clear-filters');
+      if (clearMapFilters) {
+        clearMapFilters.addEventListener('click', function () {
+          updateUrl(mapKeys, {});
+        });
+      }
+    }
+
+    if (loiForm) {
+      loiForm.addEventListener('submit', function () {
+        updateUrl(loiKeys, readValues(loiForm, loiKeys));
+      });
+
+      var clearLoiFilters = document.getElementById('clear-loi-filters');
+      if (clearLoiFilters) {
+        clearLoiFilters.addEventListener('click', function () {
+          updateUrl(loiKeys, {});
+        });
+      }
+    }
+
+    var pointFilterApply = document.getElementById('emdi-points-filter-apply');
+    if (pointFilterApply) {
+      pointFilterApply.addEventListener('click', function () {
+        var selected = selectedPointFilter();
+        updateUrl([pointFilterName], { [pointFilterName]: selected === 'all' ? '' : selected });
+      });
+    }
+
+    restoreFromUrl(false);
+    window.addEventListener('popstate', function () {
+      restoreFromUrl(true);
+    });
+  });
+</script>
+
 <!-- Table filtering -->
 <script src="/public/javascripts/loi-filters.js"></script>
 

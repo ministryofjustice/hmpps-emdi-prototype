@@ -103,8 +103,6 @@
   </div>
 </div>
 
-
-
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="bh-map-filters" class="loi-filters__form" novalidate>
     <div class="bh-filters-grid">
@@ -348,7 +346,6 @@
   html: "<p class='govuk-body'><a href='manage-locations' class='govuk-link'>Add or remove locations of interest</a></p>"
 }) }}
 
-
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="loi-filters" class="loi-filters__form" novalidate data-tag-fitted="2025-06-08">
     <div class="loi-filters__row">
@@ -366,7 +363,6 @@
   { value: "swimming pools",          label: "Swimming pools and leisure centres" }  
 ] %}
 
-
 <select class="govuk-select" id="filter-type" name="filter-type">
   <option value="" selected>All location types</option>
 
@@ -383,7 +379,6 @@
   {% endif %}
 
 </select>
-
 
       </div>
 
@@ -541,7 +536,6 @@
   {% set loiRows = loiRows.concat([customRow]) %}
 {% endif %}
 
-
 {# 3) Filter rows by the user’s selected LOI types #}
 {% set allowedTypes = data.loiTypes or [] %}
 
@@ -571,7 +565,6 @@
   ],
   rows: visibleRows
 }) }}
-
 
 {{ govukPagination({
   next: { href: "#" },
@@ -639,6 +632,5 @@ if (!window.map.getPane('loi-areas')) {
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
   });
 </script>
-
 
 {% endblock %}

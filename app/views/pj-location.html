@@ -72,7 +72,6 @@
       }) }}    
     </div>
 
-
     {# ---- Col 2: Start time (Hour/Minute) ---- #}
     <div class="cell time">
       <div class="govuk-form-group govuk-!-margin-top-0">
@@ -114,8 +113,6 @@
       </div>
     </div>
 
-
-
 {# ---- Col 4: Action ---- #}
 <div class="cell actions">
   <div class="bh-actions">
@@ -128,8 +125,6 @@
     <a class="govuk-link" href="#" id="bh-step-forward">+ 1 hour</a>
   </div>
 </div>
-
-
 
     <p class="govuk-!-margin-top-1 govuk-!-margin-bottom-0">
       <a href="/penny-location?clear=1" id="bh-clear-filters" class="govuk-link">Clear search filters</a>
@@ -253,7 +248,6 @@
   html: "<p class='govuk-body'><a href='bh-manage-locations' class='govuk-link'>Add or remove locations of interest</a></p>"
 }) }}
 
-
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="loi-filters" class="loi-filters__form" novalidate data-tag-fitted="2025-06-08">
     <div class="loi-filters__row">
@@ -271,7 +265,6 @@
   { value: "swimming pools",          label: "Swimming pools and leisure centres" }  
 ] %}
 
-
 <select class="govuk-select" id="filter-type" name="filter-type">
   <option value="" selected>All location types</option>
 
@@ -288,7 +281,6 @@
   {% endif %}
 
 </select>
-
 
       </div>
 
@@ -446,7 +438,6 @@
   {% set loiRows = loiRows.concat([customRow]) %}
 {% endif %}
 
-
 {# 3) Filter rows by the user’s selected LOI types #}
 {% set allowedTypes = data.loiTypes or [] %}
 
@@ -476,7 +467,6 @@
   ],
   rows: visibleRows
 }) }}
-
 
 {{ govukPagination({
   next: { href: "#" },
@@ -545,6 +535,5 @@ if (!window.map.getPane('loi-areas')) {
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
   });
 </script>
-
 
 {% endblock %}

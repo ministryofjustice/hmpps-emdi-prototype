@@ -10,7 +10,6 @@
 
 {% set pageName="Send to NDelius" %}
 
-
 {% block content %}
 <h1 class="govuk-heading-l govuk-!-margin-bottom-6">Record location activity on NDelius</h2>
 
@@ -38,7 +37,6 @@
   ]
 }) }}
 
-
         {# Description #}
         {{ govukInput({
           id: "description",
@@ -47,7 +45,6 @@
           classes: "govuk-!-width-two-thirds"
         }) }}
 
-
 {# --- Precompute attribute values --- #}
 {% set addrAttr = (data.selectedAddress1 or "") | replace(", ", "\n") %}
 {% if data.loiName and (data.loiName | length) %}
@@ -55,7 +52,6 @@
 {% else %}
   {% set typeAttr = "Custom" %}
 {% endif %}
-
 
         <div class="govuk-form-group">
   <h1 class="govuk-label-wrapper">
@@ -77,7 +73,6 @@ Duration: {{ data['durationnotes'] }}
 
   </textarea>
 </div>
-
 
         
 
@@ -165,12 +160,9 @@ Duration: {{ data['durationnotes'] }}
   <a class="govuk-link" href="location-activity">Cancel and go back</a>
 </div>
 
-
       </form>
 
     </div>
   </div>
-
-
 
 {% endblock %}

@@ -114,8 +114,6 @@
 
 <div class="mi-reporting-layout__table">
 
-
-
 {% from "govuk/components/table/macro.njk" import govukTable %}
 
 {{ govukTable({
@@ -408,7 +406,6 @@
 
 {%- from "moj/components/pagination/macro.njk" import mojPagination -%}
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
-
 
 {{ mojPagination({
   items: [{
@@ -760,7 +757,6 @@
       resultsEl.textContent = 'Showing ' + from + ' to ' + to + ' of ' + visibleCount + ' results';
     }
 
-
     function applyFilters() {
       var dateFilterValues = getCheckedValues(dateFilter.el);
       var autocompleteQuery = normalize(autocompleteFilter.inputEl.value).toLowerCase();
@@ -857,8 +853,6 @@
 </script>
 
 </div>
-
-
 
 </div>
 <style>
@@ -1017,7 +1011,6 @@
     }
   }
   </style>
-
 
 {% endblock %}
 

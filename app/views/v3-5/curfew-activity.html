@@ -38,7 +38,6 @@
 
     {% endif %}
 
-
 {% set pageName="Curfew activity" %}
  
 {% block content %}
@@ -87,7 +86,6 @@
   <div class="govuk-width-container">
       <h2 class="govuk-heading-m" id="map-header">Curfew activity</h2>
 
-
       {% call govukInsetText({ classes: "govuk-!-margin-0 guidance-panel" }) %}
 
       <h3 class="govuk-heading-s" id="map-header">Recent activity</h3>
@@ -112,8 +110,6 @@
       {% endcall %}
   </div>
 
-
-
 <h3 id="violation-minutes" class="govuk-heading-m">Violation minutes</h3>
 
   <div class="loi-filters govuk-!-margin-bottom-3">
@@ -126,7 +122,6 @@
             <option value="30">Last 30 days</option>
           </select>
         </div>
-
 
           <div class="loi-filters__group">
             <label class="govuk-label" for="filter-date">Duration</label>
@@ -148,8 +143,6 @@
       <div id="loi-filter-status" class="govuk-visually-hidden" aria-live="polite"></div>
     </div>
 
-
-
 <!--
 {{ govukDetails({
   summaryText: "Choose date range",
@@ -161,7 +154,6 @@
   </ul>"
 }) }}
 -->
-
 
 <h4 id="violation-heading" class="govuk-heading-s">Since tag was fitted (43 days)</h4>
 

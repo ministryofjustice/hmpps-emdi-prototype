@@ -45,7 +45,6 @@
 
 {% set pageName="Location activity, " + persondata.name %}
 
-
 {% block content %}
 
 <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
@@ -78,14 +77,11 @@
   </div>
 </div>
 
-
  
 <!-- This is the header for the page and start of page content -->
 <h2 class="govuk-heading-m" id="map-header">GPS data</h2>
 
 {% from "moj/components/date-picker/macro.njk" import mojDatePicker %}
-
-
 
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="bh-map-filters" class="loi-filters__form" novalidate>
@@ -107,8 +103,6 @@
           }
         }) }}
       </div>
-
-
 
       <div class="bh-slot bh-date-to">
          {%- from "moj/components/date-picker/macro.njk" import mojDatePicker -%}
@@ -181,7 +175,6 @@
 
        <br> <br>
 
-
       <!-- Row 3: Actions -->
     <div class="bh-actions-row">
       <div class="bh-slot bh-actions bh-actions--left">
@@ -196,8 +189,6 @@
   </form>
 </div>
 
-
-
 <div class="govuk-!-margin-bottom-6">
   <div id="map-status" class="govuk-visually-hidden" aria-live="polite"></div>
   <div id="map" style="height: 600px;"></div>
@@ -206,7 +197,6 @@
 </div>
 
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
-
 
 <!-- Leaflet core -->
 <link href="/public/sass/leaflet.css" rel="stylesheet" type="text/css" />
@@ -501,35 +491,14 @@
 
 <script>
 
-
 // routes.js (or app.js)
 
 // Handle the form POST
-app.post('/mvp-add-location3', (req, res) => {
-  const { loiName1 } = req.body;
-
-  // TODO: persist loiName + selected address (e.g. req.session or DB)
-  // Example using session:
-  req.session.loi = {
-    name: loiName1,
-    selectedAddress: req.session.selectedAddress // wherever you stored it from prior step
-  };
-
   // On success, redirect using PRG to avoid resubmission
   res.redirect('/mvp-location?saved=1');
 });
 
 // Render the destination page
-app.get('/mvp-location', (req, res) => {
-  const saved = req.query.saved === '1';
-  res.render('mvp-location.njk', {
-    saved,
-    data: {
-      loiName1: req.session?.loi?.name,
-      selectedAddress: req.session?.loi?.selectedAddress
-    }
-   });
-
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -560,7 +529,6 @@ if (!window.map.getPane('loi-areas')) {
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
   });
 
-
 // Open and close the filters panel
 
 jQuery(document).ready(function($) {
@@ -577,7 +545,6 @@ jQuery(document).ready(function($) {
       $(this).closest(".filters-accordion").toggleClass("js-closed");
     }
   })
-
 
   // Show and hide the filters column
 
@@ -596,8 +563,6 @@ jQuery(document).ready(function($) {
       $('#table-column').addClass('govuk-grid-column-full');
     }
   });
-
-
 
 // open and close the accordion panels
 
@@ -626,7 +591,6 @@ $(".app-c-option-select__button").click(function(){
   // Create the tags
 
   $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section, #date-range-tags-section").hide()
-
 
   // When you click the green filter button
 
@@ -706,12 +670,9 @@ $(".app-c-option-select__button").click(function(){
         //alert ('working');
       }
 
-
     });
 
   });
-
-
 
   // Clear all the task filters
   $("#clear-filters").click(function (){
@@ -749,7 +710,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
     $("#none-selected").show();
     $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section").hide()
   }
-
 
   return false;
   // alert (deleteThisCorrect);
@@ -917,8 +877,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <style>
 
-
-
   .govuk-service-navigation__link {
     font-weight: bold;
   }
@@ -947,7 +905,6 @@ document.addEventListener('DOMContentLoaded', function () {
   margin-bottom: 25px;
 }
 
-
 /* Optional GOV.UK hover/focus polish */
 .emdi-layers-close {
   background: transparent;
@@ -965,7 +922,6 @@ document.addEventListener('DOMContentLoaded', function () {
   outline: 3px solid #ffdd00;
   outline-offset: 2px;
 }
-
 
 /* Add replacement text */
 .emdi-layers-opener::after {
@@ -996,7 +952,6 @@ document.addEventListener('DOMContentLoaded', function () {
   background: #fff;
 }
 
-
 /* Dedicated exclusion-zone hook: safe place for per-zone styling */
 .emdi-exclusion-zone-path {
   stroke: #d4351c !important;
@@ -1023,7 +978,6 @@ path[stroke-width="1"]
  {
   stroke: #1d70b8 !important;
 }
-
 
 /* Panel-specific control layout and input visibility */
 .emdi-layers-panel .leaflet-control-layers-base label,
@@ -1064,7 +1018,6 @@ path[stroke-width="1"]
   outline: 3px solid #ffdd00;
   outline-offset: 2px;
 }
-
 
 .emdi-map-controls-heading {
   font-weight: 700;
@@ -1215,14 +1168,11 @@ path[stroke-width="1"]
     border-bottom: 1px solid #b1b4b6;
 }
 
-
-
 .filters-accordion__heading {
     position: relative;
     padding: 10px 8px 5px 30px;
     margin: 0;
 }
-
 
 [aria-expanded="true"]~.filters-accordion__icon--up {
     display: block;
@@ -1364,8 +1314,6 @@ path[stroke-width="1"]
     margin-top: 15px;
   }
 
-
-
 .gps-point-popup__header {
   display: flex;
   align-items: center;
@@ -1400,7 +1348,5 @@ path[stroke-width="1"]
 }
 
 </style>
-
-
 
 {% endblock %}

@@ -109,8 +109,6 @@
 
 <div class="mi-reporting-layout__table">
 
-
-
 {% from "govuk/components/table/macro.njk" import govukTable %}
 
 {{ govukTable({
@@ -706,7 +704,6 @@
       resultsEl.textContent = 'Showing ' + from + ' to ' + to + ' of ' + visibleCount + ' results';
     }
 
-
     function applyFilters() {
       var dateFilterValues = getCheckedValues(dateFilter.el);
       var visibleCount = 0;
@@ -782,10 +779,7 @@
 
 </div>
 
-
-
 </div>
-
 
 <style>
   /* Page width override for this version: +50px each side (100px total). */

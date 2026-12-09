@@ -70,7 +70,6 @@
 
 <!-- This is the banner that pops up once location is added -->
 
-
 {% if  data['successbanner'] == "loiName1"  %}
 
   {% if data.loiName1 and (data.loiName1 | length) %}
@@ -86,9 +85,6 @@
     
    {% endif %}
    {% endif %}
-
-
-
 
 <!-- This is the Subnavigation for the person -->
 {{ mojSubNavigation({
@@ -215,8 +211,6 @@
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="filter-by-loi">Overnight activity</h3>
 
-
-
       {% call govukInsetText({ classes: "govuk-!-margin-0 guidance-panel" }) %}
       
       {% if persondata.overnightActivity %}
@@ -224,7 +218,6 @@
       {{ persondata.overnightActivity | safe }}
 
       {% endif %}
-
 
       <p class="govuk-body">Overnight activity shows any times the person on probation left home between midnight and 6am in the last 7 days.</p>
       <p class="govuk-body"></p>It does not show activity in relation to any curfew licence conditions.</p>
@@ -235,19 +228,13 @@
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-0" id="filter-by-loi">Check for visits to specific locations</h3>
 
-
 <br>
 
-
-
       <p><a href='mvp-add-location1' class='govuk-link'>Add an address</a></p>
-
 
   {% if data.loiName1 and (data.loiName1 | length) or data['personselected']=='billyhoskins' or data['personselected']=='chrispost' or data['personselected']=='mikeknight'%}
 
       <p><a href='mvp-manage-locations' class='govuk-link'>Manage addresses</a></p>
-
-
 
       <table class="govuk-table" id="bh-loi-table" data-module="moj-sortable-table" data-moj-sortable-table-init="">
 
@@ -277,7 +264,6 @@
             <th scope="col" class="govuk-table__header">View on map</th>    
           </tr>
         </thead>
-
 
     <tbody class="govuk-table__body">
 
@@ -395,7 +381,6 @@
             
           </tr>
 
-
         {% endif %}
 
 <!-- This is Mike Knight-->
@@ -419,10 +404,7 @@
           
           </tr>
 
-
         {% endif %}
-
-
 
         </tbody>
 
@@ -430,13 +412,7 @@
 
     {% endif %}
 
-
-
-
-
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
-
-
 
 <!-- Leaflet core -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -467,35 +443,14 @@
 
 <script>
 
-
 // routes.js (or app.js)
 
 // Handle the form POST
-app.post('/mvp-add-location3', (req, res) => {
-  const { loiName1 } = req.body;
-
-  // TODO: persist loiName + selected address (e.g. req.session or DB)
-  // Example using session:
-  req.session.loi = {
-    name: loiName1,
-    selectedAddress: req.session.selectedAddress // wherever you stored it from prior step
-  };
-
   // On success, redirect using PRG to avoid resubmission
   res.redirect('/mvp-location?saved=1');
 });
 
 // Render the destination page
-app.get('/mvp-location', (req, res) => {
-  const saved = req.query.saved === '1';
-  res.render('mvp-location.njk', {
-    saved,
-    data: {
-      loiName1: req.session?.loi?.name,
-      selectedAddress: req.session?.loi?.selectedAddress
-    }
-   });
-
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -526,7 +481,6 @@ if (!window.map.getPane('loi-areas')) {
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
   });
 
-
 // Open and close the filters panel
 
 jQuery(document).ready(function($) {
@@ -543,7 +497,6 @@ jQuery(document).ready(function($) {
       $(this).closest(".filters-accordion").toggleClass("js-closed");
     }
   })
-
 
   // Show and hide the filters column
 
@@ -562,8 +515,6 @@ jQuery(document).ready(function($) {
       $('#table-column').addClass('govuk-grid-column-full');
     }
   });
-
-
 
 // open and close the accordion panels
 
@@ -592,7 +543,6 @@ $(".app-c-option-select__button").click(function(){
   // Create the tags
 
   $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section, #date-range-tags-section").hide()
-
 
   // When you click the green filter button
 
@@ -672,11 +622,9 @@ $(".app-c-option-select__button").click(function(){
         //alert ('working');
       }
 
-
     });
 
   });
-
 
   // Clear all the task filters
   $("#clear-filters").click(function (){
@@ -714,7 +662,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
     $("#none-selected").show();
     $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section").hide()
   }
-
 
   return false;
   // alert (deleteThisCorrect);
@@ -896,7 +843,5 @@ $(document).on("click", "a.moj-filter__tag",function() {
  }
 
 </style>
-
-
 
 {% endblock %}

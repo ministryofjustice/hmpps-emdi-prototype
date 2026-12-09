@@ -61,7 +61,6 @@
   </ol>
 </nav>
  
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     <div class="case-summary-banner">
@@ -121,7 +120,6 @@
   });
 </script>
 
- 
 <!-- This is the header for the page and start of page content -->
 <h2 class="govuk-heading-m" id="map-header" style="padding-top: 20px;">GPS data</h2>
 
@@ -214,9 +212,6 @@
         </div>
       </div>
      
-
-      
-
       <!-- Row 2: Actions -->
       <div class="bh-slot bh-actions"> 
         <button class="govuk-button" data-module="govuk-button" id="bh-apply-filters" type="submit">
@@ -354,15 +349,7 @@
 </script>
 
 <script>
-
-// routes.js (or app.js)
-
-// Handle the form POST
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
 });
-
-// Render the destination page
 
    });
 
@@ -404,7 +391,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
 
 // Open and close the filters panel
 

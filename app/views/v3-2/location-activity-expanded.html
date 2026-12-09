@@ -61,7 +61,6 @@
   </ol>
 </nav>
  
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
           <span class="govuk-caption-m govuk-!-margin-bottom-2">
@@ -77,7 +76,6 @@
   </div>
 </div>
 
- 
 <!-- This is the header for the page and start of page content -->
 <h2 class="govuk-heading-m" id="map-header">GPS data</h2>
 
@@ -104,8 +102,6 @@
         }) }}
       </div>
 
-   
-
       <div class="bh-slot bh-date-to">
          {%- from "moj/components/date-picker/macro.njk" import mojDatePicker -%}
     
@@ -121,8 +117,6 @@
         }) }}
       </div>
 
-      
- 
       <!-- Row 2: Time inputs -->
       <div class="bh-slot bh-time-from">
         <div class="govuk-form-group">
@@ -175,11 +169,6 @@
         </div>
       </div>
       </div>
-
-   
-
-      
-    
 
        <br> <br>
 
@@ -500,15 +489,7 @@
 </script>
 
 <script>
-
-// routes.js (or app.js)
-
-// Handle the form POST
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
 });
-
-// Render the destination page
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -537,7 +518,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
 
 // Open and close the filters panel
 

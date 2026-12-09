@@ -61,7 +61,6 @@
   </ol>
 </nav>
  
-
 <div id="feedback-success-banner" class="govuk-!-display-none govuk-!-margin-bottom-4">  {%- from "moj/components/alert/macro.njk" import mojAlert -%}
 
   {{ mojAlert({
@@ -227,7 +226,6 @@
 
     <div id="bh-filter-status" class="govuk-visually-hidden" aria-live="polite"></div>
 
- 
 </div>
 
 <br> <br>
@@ -242,8 +240,6 @@
     </div>
 
      </form>
-
-     
 
 <div class="govuk-!-margin-bottom-6">
   <p class="govuk-!-margin-bottom-3">
@@ -338,7 +334,6 @@
       <p class="govuk-body">Overnight activity shows any times {{ persondata.firstname  }} left home between midnight and 6am in the last 7 days.</p>
       <p class="govuk-body">It does not show activity in relation to any curfew licence conditions.</p>
       
-
       {% else %}
       <p class="govuk-body"> {{ persondata.firstname  }} left their approved address (31 High street, London, W1A 1AA) during the night 1 time in the last 7 days:</p>
       <ul class="govuk-list govuk-list--bullet">
@@ -438,7 +433,6 @@
 
             {% endif  %}
 
-                  
             <td class="govuk-table__cell"  data-sort-value="custom" data-loi-type="custom">
 
             {% if data.row2 %} 
@@ -459,7 +453,6 @@
             
             <td class="govuk-table__cell"><a href="" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
           {% endif %}
 
@@ -478,7 +471,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
       {% endif %}
 
@@ -500,7 +492,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
         {% endif %}
@@ -522,7 +513,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
           <tr class="govuk-table__row">
@@ -561,7 +551,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
         {% endif %}
@@ -1897,15 +1886,7 @@
 </script>
 
 <script>
-
-// routes.js (or app.js)
-
-// Handle the form POST
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
 });
-
-// Render the destination page
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -1934,7 +1915,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
 
 // Open and close the filters panel
 
@@ -2126,8 +2106,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
 </script>
 
 <style>
-
- 
 
  /* Larger Leaflet zoom controls */
 .leaflet-control-zoom-in,
@@ -3104,8 +3082,6 @@ body {
   text-align: right;
 }
 
-  
-  
 </style>
 
 {% endblock %}

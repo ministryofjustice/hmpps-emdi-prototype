@@ -61,7 +61,6 @@
   </ol>
 </nav>
  
-
 <div id="feedback-success-banner" class="govuk-!-display-none govuk-!-margin-bottom-4">
   <div class="moj-banner moj-banner--success" role="region" aria-label="Success">
     <svg class="moj-banner__icon" fill="currentColor" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" height="25" width="25">
@@ -86,7 +85,6 @@
   </div>
 </div>
 
- 
 <!-- This is the header for the page and start of page content -->
 <h2 class="govuk-heading-m" id="map-header">GPS data</h2>
 
@@ -255,15 +253,7 @@
 </script>
 
 <script>
-
-// routes.js (or app.js)
-
-// Handle the form POST
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
 });
-
-// Render the destination page
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -292,7 +282,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
 
 // Open and close the filters panel
 

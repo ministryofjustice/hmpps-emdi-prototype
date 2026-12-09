@@ -78,8 +78,6 @@
   ]
 }) }}
 
- 
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
           <span class="govuk-caption-m govuk-!-margin-bottom-2">
@@ -267,8 +265,6 @@
       <p class="govuk-body"></p>It does not show activity in relation to any curfew licence conditions.</p>
       {% endcall %}
      
-
-      
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-0" id="filter-by-loi">Check for visits to specific locations</h3>
@@ -337,7 +333,6 @@
       
       <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
       
-    
     </tr>
     {% endif %}
 
@@ -356,7 +351,6 @@
       
       <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
       
-    
     </tr>
 {% endif %}
 
@@ -395,15 +389,7 @@
 <script src="/public/javascripts/loi-filters.js"></script>
 
 <script>
-
-// routes.js (or app.js)
-
-// Handle the form POST
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
 });
-
-// Render the destination page
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -432,7 +418,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
 
 // Open and close the filters panel
 

@@ -226,7 +226,6 @@
 
     <div id="bh-filter-status" class="govuk-visually-hidden" aria-live="polite"></div>
 
- 
 </div>
 
 <br> <br>
@@ -241,8 +240,6 @@
     </div>
 
      </form>
-
-     
 
 <div class="govuk-!-margin-bottom-6">
   <div id="emdi-map-view">
@@ -509,7 +506,6 @@
 
             {% endif  %}
 
-                  
             <td class="govuk-table__cell"  data-sort-value="custom" data-loi-type="custom">
 
             {% if data.row2 %} 
@@ -530,7 +526,6 @@
             
             <td class="govuk-table__cell"><a href="" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
           {% endif %}
 
@@ -549,7 +544,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
       {% endif %}
 
@@ -571,7 +565,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
         {% endif %}
@@ -593,7 +586,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
           <tr class="govuk-table__row">
@@ -632,7 +624,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
         {% endif %}
@@ -2848,15 +2839,7 @@
 </script>
 
 <script>
-
-// routes.js (or app.js)
-
-// Handle the form POST
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
 });
-
-// Render the destination page
 
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
@@ -2882,7 +2865,6 @@
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
 
 // Open and close the filters panel
 
@@ -3074,8 +3056,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
 </script>
 
 <style>
-
- 
 
  /* Larger Leaflet zoom controls */
 .leaflet-control-zoom-in,
@@ -4452,8 +4432,6 @@ body {
   white-space: nowrap;
 }
 
-  
-  
 </style>
 
 {% endblock %}

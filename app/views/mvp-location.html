@@ -355,66 +355,6 @@
 
 <script>
 
-
-// routes.js (or app.js)
-
-// Handle the form POST
-app.post('/mvp-add-location3', (req, res) => {
-  const { loiName1 } = req.body;
-
-  // TODO: persist loiName + selected address (e.g. req.session or DB)
-  // Example using session:
-  req.session.loi = {
-    name: loiName1,
-    selectedAddress: req.session.selectedAddress // wherever you stored it from prior step
-  };
-
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
-});
-
-// Render the destination page
-app.get('/mvp-location', (req, res) => {
-  const saved = req.query.saved === '1';
-  res.render('mvp-location.njk', {
-    saved,
-    data: {
-      loiName1: req.session?.loi?.name,
-      selectedAddress: req.session?.loi?.selectedAddress
-    }
-   });
-
-
-  // Enhancements only — map is created in /public/javascripts/bh-location-init.js
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!window.map) return;
-
-    // Give LOI areas their own pane above lines/circles but under tooltips/popups
-if (!window.map.getPane('loi-areas')) {
-  const pane = window.map.createPane('loi-areas');
-  // Leaflet default z-indexes: overlayPane=400, markerPane=600, tooltip=650, popup=700
-  // Put polygons above lines/circles (400) but just under tooltips (650)
-  pane.style.zIndex = 645;
-}
-
-    // Restore previously chosen base (Street/Satellite)
-    try {
-      var lastBase = (localStorage.getItem('loi-base') || 'street').toLowerCase();
-      var base = (lastBase === 'satellite') ? window.satelliteLayer : window.streetLayer;
-      if (base && !window.map.hasLayer(base)) base.addTo(window.map);
-
-      // Persist choice when user switches base layers
-      window.map.on('baselayerchange', function (e) {
-        if (e && e.name) localStorage.setItem('loi-base', e.name.toLowerCase());
-      });
-    } catch (e) {
-      console.warn('[bh] base layer restore skipped:', e);
-    }
-
-    // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
-
-
 // Open and close the filters panel
 
 jQuery(document).ready(function($) {

@@ -77,7 +77,6 @@
 
           {{ data['addressnotes'] | replace(', ', '<br>') | safe }}
           
-
           <br> <br>
           Location type: {{ data['locationtypenotes'] }}
          
@@ -109,7 +108,6 @@
           <dt class="govuk-summary-list__key">Date</dt>
           <dd class="govuk-summary-list__value" id="">
             {{ data['breachDate-day']}} 
-
 
             {% if data['breachDate-month'] == 1 %}
               January
@@ -157,16 +155,11 @@
           </dd>
         </div>
 
-
-
-
 <!--
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Duration</dt>
           <dd class="govuk-summary-list__value" id="conf-duration">—</dd>
         </div>
-
-        
 
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Suspected licence condition breach</dt>
@@ -178,13 +171,9 @@
           <dd class="govuk-summary-list__value" id="conf-outcome">—</dd>
         </div>
 
-       
         -->
         
       </dl>
-
-     
-        
 
       <h2 class="govuk-heading-m">What you want to do next</h2>
       <p class="govuk-body">

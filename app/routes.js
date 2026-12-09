@@ -290,6 +290,18 @@ router.post('/mvp-add-location3', function (req, res) {
   return res.redirect('/mvp-location');
 });
 
+// Render the MVP location page
+router.get('/mvp-location', function (req, res) {
+  const saved = req.query.saved === '1';
+  res.render('mvp-location', {
+    saved,
+    data: {
+      loiName1: req.session?.data?.loiName1,
+      selectedAddress: req.session?.data?.selectedAddress
+    }
+  });
+});
+
 // MVP: Clear the currently displayed custom LOI row and return to Manage Locations
 function clearMvpAddress(req, res) {
   const person = req.session.data.personselected;

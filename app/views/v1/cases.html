@@ -28,8 +28,6 @@
   }]
 }) }}
 
-
-
 <table class="govuk-table" data-module="moj-sortable-table">
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
@@ -70,11 +68,9 @@
     </tr>
   </thead>
 
-  
   <tbody class="govuk-table__body">
     {% for tasksv1 in data['tasksv1'] %}
     <tr class="govuk-table__row">
-
 
       <td class="govuk-table__cell"
           data-sort-value="{{ tasksv1.name | upper }}">
@@ -84,7 +80,6 @@
         <span class="secondary-text govuk-!-font-weight-bold">{{ tasksv1.crn }}</span>
       </td>
 
-
 <!--
 <td class="govuk-table__cell">
   <a href="/v1/{{ tasksv1.url }}" class="govuk-link">
@@ -93,7 +88,6 @@
   <span class="govuk-!-font-weight-bold secondary-text">{{ tasksv1.crn }}</span>
 </td> -->
 
-    
       <td class="govuk-table__cell">{{tasksv1.dateOfBirth }} 
         <br>
         <span class="secondary-text"> {{tasksv1.age }} </span>
@@ -111,8 +105,6 @@
 
 </table>
 
-
-    
   </div>
 </div>
 

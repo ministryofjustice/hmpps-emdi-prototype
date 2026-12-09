@@ -21,8 +21,6 @@
   }) }}
 {% endblock %}
 
- 
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
           <span class="govuk-caption-m govuk-!-margin-bottom-2">
@@ -39,7 +37,6 @@
 </div>
 
 <!-- This is the banner that pops up once location is added -->
-
 
 {% if  data['successbanner'] == "loiName1"  %}
 
@@ -72,9 +69,6 @@
 
    {% endif %}
    {% endif %}
-
-
-
 
 <!-- This is the Subnavigation for the person -->
 {{ mojSubNavigation({
@@ -216,11 +210,9 @@
       <p class="govuk-body"></p>It does not show activity in relation to any curfew licence conditions.</p>
       {% endcall %}
 
-      
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-0" id="filter-by-loi">Check for visits to specific locations</h3>
-
 
 <br>
 
@@ -229,8 +221,6 @@
 {% if  data['successbanner'] == "loiName1"  %}
 {% if data.loiName1 and (data.loiName1 | length) %}
 <p><a href='mvp-manage-locations' class='govuk-link'>Manage addresses</a></p>
-
-
 
 <table class="govuk-table" id="bh-loi-table" data-module="moj-sortable-table" data-moj-sortable-table-init="">
 
@@ -261,7 +251,6 @@
     </tr>
   </thead>
 
-
   <tbody class="govuk-table__body">
 
 {% if data.row1 %}
@@ -289,7 +278,6 @@
       
       <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
       
-    
     </tr>
     {% endif %}
 
@@ -308,20 +296,15 @@
       
       <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
       
-    
     </tr>
 {% endif %}
-
 
   </tbody>
 </table>
 {% endif %}
    {% endif %}
 
-
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
-
-
 
 <!-- Leaflet core -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -351,37 +334,6 @@
 <script src="/public/javascripts/loi-filters.js"></script>
 
 <script>
-
-
-// routes.js (or app.js)
-
-// Handle the form POST
-app.post('/mvp-add-location3', (req, res) => {
-  const { loiName1 } = req.body;
-
-  // TODO: persist loiName + selected address (e.g. req.session or DB)
-  // Example using session:
-  req.session.loi = {
-    name: loiName1,
-    selectedAddress: req.session.selectedAddress // wherever you stored it from prior step
-  };
-
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
-});
-
-// Render the destination page
-app.get('/mvp-location', (req, res) => {
-  const saved = req.query.saved === '1';
-  res.render('mvp-location.njk', {
-    saved,
-    data: {
-      loiName1: req.session?.loi?.name,
-      selectedAddress: req.session?.loi?.selectedAddress
-    }
-   });
-
-
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.map) return;
@@ -409,8 +361,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
-
 
 // Open and close the filters panel
 
@@ -429,7 +379,6 @@ jQuery(document).ready(function($) {
     }
   })
 
-
   // Show and hide the filters column
 
   $('#toggle-filters').on('click', function() {
@@ -447,8 +396,6 @@ jQuery(document).ready(function($) {
       $('#table-column').addClass('govuk-grid-column-full');
     }
   });
-
-
 
 // open and close the accordion panels
 
@@ -477,7 +424,6 @@ $(".app-c-option-select__button").click(function(){
   // Create the tags
 
   $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section, #date-range-tags-section").hide()
-
 
   // When you click the green filter button
 
@@ -557,11 +503,9 @@ $(".app-c-option-select__button").click(function(){
         //alert ('working');
       }
 
-
     });
 
   });
-
 
   // Clear all the task filters
   $("#clear-filters").click(function (){
@@ -599,7 +543,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
     $("#none-selected").show();
     $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section").hide()
   }
-
 
   return false;
   // alert (deleteThisCorrect);
@@ -781,7 +724,5 @@ $(document).on("click", "a.moj-filter__tag",function() {
  }
 
 </style>
-
-
 
 {% endblock %}

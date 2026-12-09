@@ -66,7 +66,6 @@
        {{ persondata.name  }}
     </h1>
  
-
     {{ mojSubNavigation({
       label: "Sub navigation",
       items: [{
@@ -85,8 +84,6 @@
 
 <!--
     <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Manage addresses</h2>
-
-
 
       {% if data.selectedAddress %}
         {% set _inset = "" %}
@@ -108,13 +105,11 @@
         </div>
       {% endif %}
 
-
       <p class="govuk-body" style="margin-bottom: 60px;">
         <a href="mvp-add-location1" class="govuk-link">Add new custom location</a>
       </p>
 
 -->
-
 
 {% if data.selectedAddress %}
   <table class="govuk-table">
@@ -155,8 +150,6 @@
     </tbody>
   </table>
 {% endif %}
-
-
 
       <div class="govuk-button-group">
         {{ govukButton({ text: "Save changes", type: "submit" }) }}

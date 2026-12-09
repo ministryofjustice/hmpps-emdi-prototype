@@ -19,7 +19,6 @@
 
     {% elif data['personselected']=='mikeknight' %}
 
-    
         {% set persondata=data['mikeknight'] %}
 
     {% elif data['personselected']=='richardmarks' %}
@@ -46,7 +45,6 @@
 
 {% set pageName="GPS data, " + persondata.name %}
 
-
 {% block content %}
 
 <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
@@ -63,7 +61,6 @@
   </ol>
 </nav>
  
-
 <div id="feedback-success-banner" class="govuk-!-display-none govuk-!-margin-bottom-4">  {%- from "moj/components/alert/macro.njk" import mojAlert -%}
 
   {{ mojAlert({
@@ -125,7 +122,6 @@
   Service data is updated every 15 minutes.
 </div>
 
-
 <div class="moj-page-header-actions">
   <div class="moj-page-header-actions__actions">
     <div class="moj-button-group moj-button-group--inline">
@@ -139,8 +135,6 @@
     </div>
   </div>
 </div>
-
-
 
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="bh-map-filters" class="loi-filters__form" novalidate>
@@ -162,8 +156,6 @@
           }
         }) }}
       </div>
-
-
 
       <div class="bh-slot bh-date-to">
          {%- from "moj/components/date-picker/macro.njk" import mojDatePicker -%}
@@ -234,7 +226,6 @@
 
     <div id="bh-filter-status" class="govuk-visually-hidden" aria-live="polite"></div>
 
- 
 </div>
 
 <br> <br>
@@ -249,8 +240,6 @@
     </div>
 
      </form>
-
-     
 
 <div class="govuk-!-margin-bottom-6">
   <p class="govuk-!-margin-bottom-3">
@@ -364,7 +353,6 @@
  
 </div>
 
-
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-2">Overnight activity</h3>
@@ -405,8 +393,6 @@
     </ul>
     <p class="govuk-body">Overnight activity shows any times {{ persondata.firstname  }} left home between midnight and 6am in the last 7 days.</p>
     <p class="govuk-body">It does not show activity in relation to any curfew licence conditions.</p>
-
-
 
     {% else %}
     <p class="govuk-body"> {{ persondata.firstname  }} left their approved address (31 High street, London, W1A 1AA) during the night 1 time in the last 7 days:</p>
@@ -465,8 +451,6 @@
 
       <p><a href='mvp-manage-locations' class='govuk-link'>Manage addresses</a></p>
 
-
-
       <table class="govuk-table" id="bh-loi-table" data-module="moj-sortable-table" data-moj-sortable-table-init="">
 
         <thead class="govuk-table__head">
@@ -496,7 +480,6 @@
           </tr>
         </thead>
 
-
     <tbody class="govuk-table__body">
 
       {% if data.row1 %}
@@ -510,7 +493,6 @@
 
             {% endif  %}
 
-                  
             <td class="govuk-table__cell"  data-sort-value="custom" data-loi-type="custom">
 
             {% if data.row2 %} 
@@ -531,7 +513,6 @@
             
             <td class="govuk-table__cell"><a href="" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
           {% endif %}
 
@@ -550,7 +531,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
       {% endif %}
 
@@ -572,7 +552,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
         {% endif %}
@@ -594,7 +573,6 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
           <tr class="govuk-table__row">
@@ -612,7 +590,6 @@
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="fusilier-2">View</a></td>
             
           </tr>
-
 
         {% endif %}
 
@@ -634,20 +611,15 @@
             
             <td class="govuk-table__cell"><a href="#" class="plot-link govuk-link" data-trace="finch-road">View</a></td>
             
-          
           </tr>
 
-
         {% endif %}
-
-
 
         </tbody>
 
       </table>
 
     {% endif %}
-
 
 {% set showFirstLoiSection =
   data['personselected'] in ['billyhoskins', 'chrispost', 'mikeknight']
@@ -658,7 +630,6 @@
 %}
 
 {% if not showFirstLoiSection %}
-
 
 {% if data['personselected'] != 'mikevanpeebles' %}
 <div class="loi-filters govuk-!-margin-bottom-3">
@@ -672,7 +643,6 @@
   <option value="pubs">Pubs, bars and clubs</option>
 
 </select>
-
 
       </div>
 
@@ -697,7 +667,6 @@
     <div id="loi-filter-status" class="govuk-visually-hidden" aria-live="polite"></div>
   </form>
 </div>
-
 
 {% endif %}
 
@@ -831,7 +800,6 @@
   {% set loiRows = loiRows.concat([customRow]) %}
 {% endif %}
 
-
 {# 3) Filter rows by the user’s selected LOI types #}
 {% set allowedTypes = data.loiTypes or [] %}
 
@@ -879,7 +847,6 @@
   rows: visibleRows
 }) }}
 
-
 {% if data['personselected'] != 'mikevanpeebles' %}
 {{ govukPagination({
   next: { href: "#" },
@@ -894,8 +861,6 @@
 {% if data['personselected'] == 'mikevanpeebles' %}
   <p class="govuk-body">No addresses have been added</p>
 {% endif %}
-
-
 
 {% endif %}
 
@@ -2722,37 +2687,6 @@
 </script>
 
 <script>
-
-
-// routes.js (or app.js)
-
-// Handle the form POST
-app.post('/mvp-add-location3', (req, res) => {
-  const { loiName1 } = req.body;
-
-  // TODO: persist loiName + selected address (e.g. req.session or DB)
-  // Example using session:
-  req.session.loi = {
-    name: loiName1,
-    selectedAddress: req.session.selectedAddress // wherever you stored it from prior step
-  };
-
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
-});
-
-// Render the destination page
-app.get('/mvp-location', (req, res) => {
-  const saved = req.query.saved === '1';
-  res.render('mvp-location.njk', {
-    saved,
-    data: {
-      loiName1: req.session?.loi?.name,
-      selectedAddress: req.session?.loi?.selectedAddress
-    }
-   });
-
-
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.map) return;
@@ -2777,8 +2711,6 @@ app.get('/mvp-location', (req, res) => {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
-
 
 // Open and close the filters panel
 
@@ -2797,7 +2729,6 @@ jQuery(document).ready(function($) {
     }
   })
 
-
   // Show and hide the filters column
 
   $('#toggle-filters').on('click', function() {
@@ -2815,8 +2746,6 @@ jQuery(document).ready(function($) {
       $('#table-column').addClass('govuk-grid-column-full');
     }
   });
-
-
 
 // open and close the accordion panels
 
@@ -2845,7 +2774,6 @@ $(".app-c-option-select__button").click(function(){
   // Create the tags
 
   $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section, #date-range-tags-section").hide()
-
 
   // When you click the green filter button
 
@@ -2925,12 +2853,9 @@ $(".app-c-option-select__button").click(function(){
         //alert ('working');
       }
 
-
     });
 
   });
-
-
 
   // Clear all the task filters
   $("#clear-filters").click(function (){
@@ -2969,7 +2894,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
     $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section").hide()
   }
 
-
   return false;
   // alert (deleteThisCorrect);
 });
@@ -2978,8 +2902,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
 </script>
 
 <style>
-
- 
 
  /* Larger Leaflet zoom controls */
 .leaflet-control-zoom-in,
@@ -3037,7 +2959,6 @@ a[aria-label="North arrow"] {
 .leaflet-bar:has(> a[aria-label="North arrow"]) {
   display: none !important;
 }
-
 
 /* Panel-specific control layout and input visibility */
 .emdi-layers-panel .leaflet-control-layers-base label,
@@ -3576,7 +3497,6 @@ a[aria-label="North arrow"] {
   fill-opacity: 1 !important;
 }
 
-
 path[stroke-width="3"][stroke="black"],
 path[stroke-width="3"][stroke="#000000"] {
   stroke: #1d70b8 !important;
@@ -3586,8 +3506,6 @@ path[stroke-width="1"]
  {
   stroke: #1d70b8 !important;
 }
-
-
 
 /* Remove the browser's checkbox/radio entirely */
 .leaflet-control-layers-selector {
@@ -3599,9 +3517,6 @@ path[stroke-width="1"]
   pointer-events: none !important;
 
 }
-
-
-
 
 /* Checkbox label */
 .leaflet-control-layers-selector[type="checkbox"] + span {
@@ -3626,7 +3541,6 @@ path[stroke-width="1"]
   top: 1px;
   box-sizing: border-box;
 
-
 }
 
 /* Checkbox tick */
@@ -3644,14 +3558,11 @@ path[stroke-width="1"]
     transform: rotate(45deg);
 }
 
-
 /* Input receives focus, so style the box using the sibling selector */
 .leaflet-control-layers-selector[type="checkbox"]:focus + span::before {
   outline: 3px solid #0b0c0c;
   outline-offset: 0px;
 }
-
-
 
 /* Radio label */
 .leaflet-control-layers-selector[type="radio"] + span {
@@ -3662,9 +3573,7 @@ path[stroke-width="1"]
   cursor: pointer;
   display: inline-block;
 
-
 }
-
 
 /* Only affect the FIRST RADIO OPTION */
 .leaflet-control-layers-base label:first-child {
@@ -3705,7 +3614,6 @@ path[stroke-width="1"]
   overflow-x: hidden;
 }
 
-
 /* Radio outer circle */
 .leaflet-control-layers-selector[type="radio"] + span::before {
   content: "";
@@ -3742,8 +3650,6 @@ path[stroke-width="1"]
   outline: 3px solid #0b0c0c;
   outline-offset: 0px;
 }
-
-
 
 .leaflet-container {
  font-family: "GDS Transport", arial, sans-serif;
@@ -4114,14 +4020,11 @@ html.emdi-document-fullscreen .govuk-service-navigation {
     border-bottom: 1px solid #b1b4b6;
 }
 
-
-
 .filters-accordion__heading {
     position: relative;
     padding: 10px 8px 5px 30px;
     margin: 0;
 }
-
 
 [aria-expanded="true"]~.filters-accordion__icon--up {
     display: block;
@@ -4373,11 +4276,6 @@ body {
   white-space: nowrap;
 }
 
-
-  
-  
 </style>
-
-
 
 {% endblock %}

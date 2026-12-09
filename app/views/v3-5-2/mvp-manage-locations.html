@@ -42,7 +42,6 @@
 
 {% block content %}
 
-
 <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
   <ol class="govuk-breadcrumbs__list">
     <li class="govuk-breadcrumbs__list-item">
@@ -94,16 +93,12 @@
        {{ persondata.name  }}
     </h1>
  
-
-
   </div>
 
   <div class="govuk-grid-column-full">
 
 <!--
     <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Manage addresses</h2>
-
-
 
       {% if data.selectedAddress %}
         {% set _inset = "" %}
@@ -125,13 +120,11 @@
         </div>
       {% endif %}
 
-
       <p class="govuk-body" style="margin-bottom: 60px;">
         <a href="mvp-add-location1" class="govuk-link">Add new custom location</a>
       </p>
 
 -->
-
 
 {% if hasManagedAddress %}
   <table class="govuk-table">
@@ -173,8 +166,6 @@
   </table>
 {% endif %}
 
-
-
       <div class="govuk-button-group">
         {{ govukButton({ text: "Save changes", type: "submit" }) }}
         <a class="govuk-link" href="location-activity">Cancel and go back</a>
@@ -184,13 +175,11 @@
   </div> <!-- /govuk-grid-column-full -->
 </div> <!-- /govuk-grid-row -->
 
-
 <style>
 
    .govuk-main-wrapper {
     padding-top: 10px;
   }
-
 
    /* Page width override for this version: +50px each side (100px total). */
   .govuk-width-container {
@@ -200,5 +189,4 @@
 </style>
 
 {% endblock %}
-
 

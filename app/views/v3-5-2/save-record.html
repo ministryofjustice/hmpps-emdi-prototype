@@ -50,8 +50,6 @@
 
 <form action="#" method="post" novalidate>
 
-
-
 {# Description #}
   {{ govukInput({
     id: "description",
@@ -73,7 +71,6 @@
             { name: "year", classes: "govuk-input--width-4", value: "" }
           ]
 
-          
         }) }}
 
          {# Date #}
@@ -89,7 +86,6 @@
             { name: "year", classes: "govuk-input--width-4", value: "" }
           ]
 
-          
         }) }}
 
         {# Time #}
@@ -161,12 +157,6 @@
 
         {{ govukTextarea(notesParams) }}
 
-
-  
-  
-
-       
-
 <div class="govuk-button-group">
 {{ govukButton({
   text: "Save search to contacts",
@@ -175,7 +165,6 @@
 }) }}
   <a class="govuk-link" href="location-activity">Cancel and go back</a>
 </div>
-
 
       </form>
 
@@ -310,6 +299,5 @@
     }
   });
 </script>
-
 
 {% endblock %}

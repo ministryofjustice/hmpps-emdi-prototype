@@ -47,7 +47,6 @@
 
 {% block content %}
 
-
 <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
   <ol class="govuk-breadcrumbs__list">
     <li class="govuk-breadcrumbs__list-item">
@@ -62,7 +61,6 @@
   </ol>
 </nav>
  
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     <div class="case-summary-banner">
@@ -122,15 +120,10 @@
   });
 </script>
 
-
- 
 <!-- This is the header for the page and start of page content -->
 <h2 class="govuk-heading-m" id="map-header" style="padding-top: 20px;">GPS data</h2>
 
 {% from "moj/components/date-picker/macro.njk" import mojDatePicker %}
-
-
-
 
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="bh-map-filters" class="loi-filters__form" novalidate>
@@ -151,8 +144,6 @@
           }
         }) }}
       </div>
-
-
 
       <div class="bh-slot bh-date-to">
          {%- from "moj/components/date-picker/macro.njk" import mojDatePicker -%}
@@ -221,9 +212,6 @@
         </div>
       </div>
      
-
-      
-
       <!-- Row 2: Actions -->
       <div class="bh-slot bh-actions"> 
         <button class="govuk-button" data-module="govuk-button" id="bh-apply-filters" type="submit">
@@ -237,8 +225,6 @@
   </form>
 </div>
 
-
-
 <div class="govuk-!-margin-bottom-6">
   <div id="map-status" class="govuk-visually-hidden" aria-live="polite"></div>
   <div id="map" style="height: 600px;"></div>
@@ -248,7 +234,6 @@
 </div>
 
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
-
 
 <!-- Leaflet core -->
 <link href="/public/sass/leaflet.css" rel="stylesheet" type="text/css" />
@@ -365,36 +350,6 @@
 
 <script>
 
-
-// routes.js (or app.js)
-
-// Handle the form POST
-if (typeof app !== 'undefined' && app && typeof app.post === 'function') app.post('/mvp-add-location3', (req, res) => {
-  const { loiName1 } = req.body;
-
-  // TODO: persist loiName + selected address (e.g. req.session or DB)
-  // Example using session:
-  req.session.loi = {
-    name: loiName1,
-    selectedAddress: req.session.selectedAddress // wherever you stored it from prior step
-  };
-
-  // On success, redirect using PRG to avoid resubmission
-  res.redirect('/mvp-location?saved=1');
-});
-
-// Render the destination page
-if (typeof app !== 'undefined' && app && typeof app.get === 'function') app.get('/mvp-location', (req, res) => {
-  const saved = req.query.saved === '1';
-  res.render('mvp-location.njk', {
-    saved,
-    data: {
-      loiName1: req.session?.loi?.name,
-      selectedAddress: req.session?.loi?.selectedAddress
-    }
-   });
-
-
   // Enhancements only — map is created in /public/javascripts/bh-location-init.js
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.map) return;
@@ -433,8 +388,6 @@ if (!window.map.getPane('loi-areas')) {
     }
 
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
-  });
-
 
 // Open and close the filters panel
 
@@ -453,7 +406,6 @@ jQuery(document).ready(function($) {
     }
   })
 
-
   // Show and hide the filters column
 
   $('#toggle-filters').on('click', function() {
@@ -471,8 +423,6 @@ jQuery(document).ready(function($) {
       $('#table-column').addClass('govuk-grid-column-full');
     }
   });
-
-
 
 // open and close the accordion panels
 
@@ -501,7 +451,6 @@ $(".app-c-option-select__button").click(function(){
   // Create the tags
 
   $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section, #date-range-tags-section").hide()
-
 
   // When you click the green filter button
 
@@ -581,12 +530,9 @@ $(".app-c-option-select__button").click(function(){
         //alert ('working');
       }
 
-
     });
 
   });
-
-
 
   // Clear all the task filters
   $("#clear-filters").click(function (){
@@ -625,7 +571,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
     $("#task-type-tags-section, #assigned-tags-section, #case-owner-tags-section").hide()
   }
 
-
   return false;
   // alert (deleteThisCorrect);
 });
@@ -634,8 +579,6 @@ $(document).on("click", "a.moj-filter__tag",function() {
 </script>
 
 <style>
-
-
 
   .govuk-service-navigation__link {
     font-weight: bold;
@@ -687,9 +630,6 @@ a[aria-label="North arrow"] {
   display: none !important;
 }
 
-
-
-
 /* Optional GOV.UK hover/focus polish */
 .emdi-layers-close {
   background: transparent;
@@ -707,7 +647,6 @@ a[aria-label="North arrow"] {
   outline-offset: 2px;
 }
 
-
 /* Add replacement text */
 .emdi-layers-opener::after {
   content: "Open map controls ▸";
@@ -723,9 +662,6 @@ a[aria-label="North arrow"] {
 .emdi-layers-opener:hover::after {
   text-decoration: underline;
 }
-
-
-
 
 /* Dedicated exclusion-zone hook: safe place for per-zone styling */
 .emdi-exclusion-zone-path {
@@ -746,8 +682,6 @@ path[stroke-width="1"]
   stroke: #1d70b8 !important;
 }
 
-
-
 /* Remove the browser's checkbox/radio entirely */
 .leaflet-control-layers-selector {
   position: absolute !important;
@@ -758,9 +692,6 @@ path[stroke-width="1"]
   pointer-events: none !important;
 
 }
-
-
-
 
 /* Checkbox label */
 .leaflet-control-layers-selector[type="checkbox"] + span {
@@ -785,7 +716,6 @@ path[stroke-width="1"]
   top: 1px;
   box-sizing: border-box;
 
-
 }
 
 /* Checkbox tick */
@@ -803,14 +733,11 @@ path[stroke-width="1"]
     transform: rotate(45deg);
 }
 
-
 /* Input receives focus, so style the box using the sibling selector */
 .leaflet-control-layers-selector[type="checkbox"]:focus + span::before {
   outline: 3px solid #ffdd00;     /* GOV.UK yellow */
   outline-offset: 0px;
 }
-
-
 
 /* Radio label */
 .leaflet-control-layers-selector[type="radio"] + span {
@@ -820,7 +747,6 @@ path[stroke-width="1"]
   padding-bottom: 12px;
   cursor: pointer;
   display: inline-block;
-
 
 }
 
@@ -917,7 +843,6 @@ path[stroke-width="1"]
     font-weight: 400 !important;
   }
 
-
 .leaflet-container {
  font-family: "GDS Transport", arial, sans-serif;
 }
@@ -929,14 +854,11 @@ path[stroke-width="1"]
     border-bottom: 1px solid #b1b4b6;
 }
 
-
-
 .filters-accordion__heading {
     position: relative;
     padding: 10px 8px 5px 30px;
     margin: 0;
 }
-
 
 [aria-expanded="true"]~.filters-accordion__icon--up {
     display: block;
@@ -1113,7 +1035,6 @@ path[stroke-width="1"]
   .govuk-width-container {
     max-width: 1280px;
   }
-
 
 .technical-updates-banner {
     background-color: #44247b;
@@ -1311,9 +1232,6 @@ path[stroke-width="1"]
   }
 }
 
-
 </style>
-
-
 
 {% endblock %}

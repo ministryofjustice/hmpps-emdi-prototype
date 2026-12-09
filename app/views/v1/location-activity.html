@@ -208,7 +208,6 @@
       <p class="govuk-body"></p>It does not show activity in relation to any curfew licence conditions.</p>
       {% endcall %}
 
-
 <hr class="govuk-section-break govuk-section-break--visible curfew-forecast-break">
 
 <h3 class="govuk-heading-m govuk-!-margin-bottom-0" id="filter-by-loi">Visits to specific locations of interest</h3>
@@ -217,7 +216,6 @@
 {{ govukInsetText({
   html: "<p class='govuk-body'><a href='manage-locations' class='govuk-link'>Add or remove locations of interest</a></p>"
 }) }}
-
 
 <div class="loi-filters govuk-!-margin-bottom-3">
   <form id="loi-filters" class="loi-filters__form" novalidate data-tag-fitted="2025-06-08">
@@ -236,7 +234,6 @@
   { value: "swimming pools",          label: "Swimming pools and leisure centres" }  
 ] %}
 
-
 <select class="govuk-select" id="filter-type" name="filter-type">
   <option value="" selected>All location types</option>
 
@@ -253,7 +250,6 @@
   {% endif %}
 
 </select>
-
 
       </div>
 
@@ -411,7 +407,6 @@
   {% set loiRows = loiRows.concat([customRow]) %}
 {% endif %}
 
-
 {# 3) Filter rows by the user’s selected LOI types #}
 {% set allowedTypes = data.loiTypes or [] %}
 
@@ -441,7 +436,6 @@
   ],
   rows: visibleRows
 }) }}
-
 
 {{ govukPagination({
   next: { href: "#" },
@@ -509,6 +503,5 @@ if (!window.map.getPane('loi-areas')) {
     // IMPORTANT: do NOT call setupMapOverlays() here — it’s already called in bh-location-init.js
   });
 </script>
-
 
 {% endblock %}
